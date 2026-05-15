@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Sumatif Akhir Semester Ganjil</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --text: #1e293b;
+            --green: #008e8a;
+            --red: #ef4444;
+            --red-dark: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 50px 20px 20px;
+            color: var(--text);
+        }
+
+        /* --- NOTIFIKASI --- */
+        #notification-box {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            background: #1e293b;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 10000;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid var(--primary-light);
+        }
+
+        #notification-box.show {
+            top: 20px;
+        }
+
+        .notif-icon {
+            font-size: 20px;
+            color: var(--primary-light);
+        }
+
+        .notif-content {
+            flex: 1;
+        }
+
+        .notif-title {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 2px;
+        }
+
+        .notif-text {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* --- LOGO & UI --- */
+        .logo {
+            width: 130px;
+            margin-bottom: 35px;
+        }
+
+        .main-title, .year-title {
+            font-size: 18px;
+            font-weight: 300;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .main-title { margin-bottom: 8px; }
+        .year-title { margin-bottom: 40px; }
+
+        .input-group {
+            width: 90%;
+            max-width: 380px;
+            margin-bottom: 30px;
+        }
+
+        .input-token {
+            width: 100%;
+            padding: 15px 20px;
+            text-transform: uppercase;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            border: 2px solid #00b4ae;
+            border-radius: 25px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-token:focus {
+            box-shadow: 0 0 0 5px rgba(0, 180, 174, 0.2);
+        }
+
+        .info {
+            font-size: 15px;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 50px;
+        }
+
+        .btn {
+            width: 70%;
+            max-width: 380px;
+            padding: 16px;
+            background: var(--green);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 40px;
+        }
+
+        .btn:hover {
+            background: #006d68;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 141, 138, 0.35);
+        }
+
+        .foot {
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* --- LOADING --- */
+        #loading {
+            position: fixed; inset: 0;
+            background: white;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 9999;
+            font-size: 19px; font-weight: 600; color: var(--primary);
+        }
+
+        .spinner {
+            width: 50px; height: 50px;
+            border: 5px solid #e2e8f0;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-top: 20px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+            align-items: center; justify-content: center; z-index: 9999;
+        }
+
+        .modal-content {
+            background: white; padding: 40px 30px;
+            border-radius: 20px; text-align: center;
+            max-width: 340px; width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 3px solid var(--red);
+        }
+
+        .close-btn {
+            margin-top: 20px; padding: 12px 34px;
+            background: var(--red); color: white;
+            border: none; border-radius: 50px;
+            font-weight: 600; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="notification-box">
+        <div class="notif-icon">📢</div>
+        <div class="notif-content">
+            <div class="notif-title">Pesan Panitia</div>
+            <div id="notif-message" class="notif-text">Menunggu informasi...</div>
+        </div>
+    </div>
+
+    <div id="loading">
+        <div>Menghubungkan Database...</div>
+        <div class="spinner"></div>
+    </div>
+
+    <img src="https://iili.io/fzd1Ma2.png" alt="Logo" class="logo">
+
+    <div class="main-title">Asesmen Akhir Berbasis Digital</div>
+    <div class="year-title">Tahun Pelajaran 2025/2026</div>
+
+    <div class="input-group">
+        <input type="text" id="kodeInput" class="input-token" placeholder="INPUT TOKEN SOAL" autocomplete="off">
+    </div>
+
+    <div class="info">
+        Silahkan input Token Soal sesuai arahan<br>dari Panitia/Pengawas
+    </div>
+
+    <button class="btn" onclick="verifikasiKode()">CEK TOKEN</button>
+
+    <div class="foot">
+        S-Code by : ICT SMPN 13 - with Baso Asril
+    </div>
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Token salah</h2>
+            <p id="modalMsg">Token tidak valid atau sudah kadaluarsa.</p>
+            <button class="close-btn" onclick="close_modal()">TUTUP</button>
+        </div>
+    </div>
+
+    <script>
+        // --- KONFIGURASI URL ---
+        const API_URL = 'https://script.google.com/macros/s/AKfycbwr2ImoBNG0nvkhkCx04nWJ6LFgkSVxS2vLaSffIJqZ0gNBtP9ua6MZVj_LFp5dm3WxTA/exec';
+        const API_LOG_URL = 'https://script.google.com/macros/s/AKfycby7kuopc4d7sQ2ABBymNRJDwZa0m1DzWc32SR1e9uqxmhWRietmD4YuTKBwkRaSBuyo/exec';
+        
+        // PASTIKAN LINK INI ADALAH HASIL NEW DEPLOYMENT TERBARU
+        const API_MESSAGE_URL = 'https://script.google.com/macros/s/AKfycbxQRvFWBIOPpnOcb34pWtPAm8NzeUvwWRJrc3rzXS79ueOha-naSGEKiQQasNNBdMcqxg/exec';
+
+        let daftarKode = {};
+        let lastMessage = "";
+
+        // --- PERBAIKAN FITUR PESAN ---
+        async function checkNewMessage() {
+            try {
+                // Menghapus ?action=get agar kompatibel dengan script 'Anti-Gagal'
+                const response = await fetch(`${API_MESSAGE_URL}?t=${new Date().getTime()}`);
+                const data = await response.json();
+                
+                // Cek apakah pesan valid dan berbeda dari sebelumnya
+                if (data.message && data.message.trim() !== "" && data.message !== lastMessage) {
+                    showNotification(data.message);
+                    lastMessage = data.message;
+                }
+            } catch (e) {
+                console.log("Koneksi pesan sedang sibuk...");
+            }
+        }
+
+        function showNotification(msg) {
+            const box = document.getElementById('notification-box');
+            const text = document.getElementById('notif-message');
+            text.innerText = msg;
+            box.classList.add('show');
+            // Notifikasi muncul selama 10 detik lalu sembunyi
+            setTimeout(() => { box.classList.remove('show'); }, 10000);
+        }
+
+        // Jalankan pengecekan setiap 10 detik
+        setInterval(checkNewMessage, 10000);
+
+        // --- LOGIKA UTAMA ---
+        async function loadDaftarKode() {
+            try {
+                const response = await fetch(`${API_URL}?t=${new Date().getTime()}`);
+                daftarKode = await response.json();
+            } catch (err) {
+                showError("Koneksi Gagal", "Gagal memuat database soal.");
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('kodeInput').focus();
+                // Cek pesan saat pertama kali load
+                checkNewMessage();
+            }
+        }
+
+        async function verifikasiKode() {
+            const input = document.getElementById('kodeInput').value.trim().toUpperCase();
+            if (!input) {
+                showError("Input Kosong", "Harap masukkan token soal.");
+                return;
+            }
+
+            const targetUrl = daftarKode[input];
+            if (targetUrl) {
+                // Opsional: kirim log ke spreadsheet log
+                document.body.style.opacity = '0.5';
+                window.location.href = targetUrl;
+            } else {
+                showError("Token Salah", "Token tidak valid atau sudah kadaluarsa.");
+            }
+        }
+
+        function showError(title, msg) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMsg').innerText = msg;
+            document.getElementById('errorModal').style.display = 'flex';
+        }
+
+        function close_modal() {
+            document.getElementById('errorModal').style.display = 'none';
+            window.location.reload();
+        }
+
+        document.getElementById('kodeInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') verifikasiKode();
+        });
+
+        loadDaftarKode();
+    </script>
+</body>
+</html>
